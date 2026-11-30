@@ -1,3 +1,4 @@
+
 {
   "name": "aetherpad-pro",
   "version": "1.0.0",
@@ -5,7 +6,8 @@
   "main": "src/main/main.js",
   "scripts": {
     "start": "electron .",
-    "test": "node tests/smoke.test.js"
+    "test": "node tests/smoke.test.js",
+    "build": "electron-builder --win"
   },
   "keywords": [
     "notepad",
@@ -23,6 +25,30 @@
     "monaco-editor": "^0.52.2"
   },
   "devDependencies": {
-    "electron": "^35.0.0"
+    "electron": "^35.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.amaya.aetherpadpro",
+    "productName": "Aether Pad Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "node_modules/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
   }
 }
