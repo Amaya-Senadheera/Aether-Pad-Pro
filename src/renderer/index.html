@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+  <meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' 'unsafe-inline' data: blob:; img-src 'self' data: blob:; font-src 'self' data:;" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AetherPad Pro</title>
+  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/app.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Frameless Titlebar -->
+    <header class="titlebar">
+      <div class="titlebar-left">
+        <div class="brand">
+          <div class="brand-badge">Æ</div>
+          <span class="brand-name">AetherPad Pro</span>
+        </div>
+        <nav class="menubar" id="menubar">
+          <button class="menu-trigger" data-menu="file">File</button>
+          <button class="menu-trigger" data-menu="edit">Edit</button>
+          <button class="menu-trigger" data-menu="view">View</button>
+          <button class="menu-trigger" data-menu="transform">Transform</button>
+          <button class="menu-trigger" data-menu="tools">Tools</button>
+          <button class="menu-trigger" data-menu="macro">Macro</button>
+          <button class="menu-trigger" data-menu="run">Run</button>
+          <button class="menu-trigger" data-menu="themes">Themes</button>
+        </nav>
+      </div>
+
+      <div class="titlebar-center">
+        <button class="command-pill" id="btnCommandPalette" title="Open Command Palette (Ctrl+K)">
+          <span class="command-pill-left">
+            <i data-lucide="search" width="13" height="13"></i>
+            <span id="titleFileDisplay">Search commands, files, themes...</span>
+          </span>
+          <span class="kbd">Ctrl+K</span>
+        </button>
+      </div>
+
+      <div class="titlebar-right">
+        <div class="toolbar-icon-group">
+          <button class="icon-btn" id="btnToggleSidebar" title="Toggle Sidebar (Ctrl+B)">
+            <i data-lucide="panel-left" width="15" height="15"></i>
+          </button>
+          <button class="icon-btn" id="btnToggleDrawer" title="Toggle Power Tools Drawer (Ctrl+Shift+U)">
+            <i data-lucide="panel-right" width="15" height="15"></i>
+          </button>
+          <button class="icon-btn" id="btnToggleTerminal" title="Toggle Integrated Terminal (Ctrl+`)">
+            <i data-lucide="terminal" width="15" height="15"></i>
+          </button>
+          <button class="icon-btn" id="btnToggleSplit" title="Split View (Ctrl+\)">
+            <i data-lucide="columns-2" width="15" height="15"></i>
+          </button>
+          <button class="icon-btn" id="btnToggleDiff" title="Side-by-Side Diff Compare">
+            <i data-lucide="git-compare" width="15" height="15"></i>
+          </button>
+          <button class="icon-btn" id="btnToggleMacroRec" title="Record / Stop Macro (Ctrl+Shift+R)">
+            <i data-lucide="circle-dot" width="15" height="15"></i>
+          </button>
+          <button class="icon-btn" id="btnTogglePin" title="Always on Top">
+            <i data-lucide="pin" width="15" height="15"></i>
+          </button>
+          <button class="icon-btn" id="btnZenMode" title="Zen / Focus Mode (F11)">
+            <i data-lucide="maximize-2" width="15" height="15"></i>
+          </button>
+        </div>
+        <div class="win-controls">
+          <button class="win-btn" id="winMin" title="Minimize">
+            <i data-lucide="minus" width="14" height="14"></i>
+          </button>
+          <button class="win-btn" id="winMax" title="Maximize / Restore">
+            <i data-lucide="square" width="12" height="12"></i>
+          </button>
+          <button class="win-btn close" id="winClose" title="Close">
+            <i data-lucide="x" width="14" height="14"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quick Toolbar Strip -->
+    <div class="quick-strip">
+      <div class="quick-strip-group">
+        <button class="strip-btn" id="qsNew" title="New Tab (Ctrl+N)">
+          <i data-lucide="file-plus" width="13" height="13"></i> New
+        </button>
+        <button class="strip-btn" id="qsOpen" title="Open File(s) (Ctrl+O)">
+          <i data-lucide="folder-open" width="13" height="13"></i> Open
+        </button>
+        <button class="strip-btn" id="qsSave" title="Save (Ctrl+S)">
+          <i data-lucide="save" width="13" height="13"></i> Save
+        </button>
+        <div class="strip-divider"></div>
+        <button class="strip-btn" id="qsFind" title="Find & Replace (Ctrl+H)">
+          <i data-lucide="replace" width="13" height="13"></i> Find/Replace
+        </button>
+        <button class="strip-btn" id="qsWrap" title="Toggle Word Wrap (Alt+Z)">
+          <i data-lucide="wrap-text" width="13" height="13"></i> Wrap
+        </button>
+        <button class="strip-btn" id="qsWhitespace" title="Show Whitespace & Symbols">
+          <i data-lucide="pilcrow" width="13" height="13"></i> Symbols
+        </button>
+        <button class="strip-btn" id="qsBookmark" title="Toggle Line Bookmark (Ctrl+F2)">
+          <i data-lucide="bookmark" width="13" height="13"></i> Bookmark
+        </button>
+        <div class="strip-divider"></div>
+        <button class="strip-btn" id="qsFormatJson" title="Pretty Format JSON">
+          <i data-lucide="braces" width="13" height="13"></i> Format JSON
+        </button>
+        <button class="strip-btn" id="qsSortLines" title="Sort Lines A-Z">
+          <i data-lucide="arrow-up-down" width="13" height="13"></i> Sort
+        </button>
+        <button class="strip-btn" id="qsDedupe" title="Remove Duplicate Lines">
+          <i data-lucide="sparkles" width="13" height="13"></i> Dedupe
+        </button>
+      </div>
+
+      <div class="quick-strip-group">
+        <button class="strip-btn" id="qsPlayMacro" title="Play Recorded Macro (Ctrl+Shift+P)">
+          <i data-lucide="play" width="13" height="13"></i> Play Macro
+        </button>
+        <button class="strip-btn primary" id="qsRunFile" title="Run Active Script (Ctrl+F5)">
+          <i data-lucide="play-circle" width="13" height="13"></i> Run Script
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace-body">
+      <!-- Activity Bar -->
+      <aside class="activity-bar">
+        <div class="activity-group">
+          <button class="activity-btn active" data-side="explorer" title="Folder Explorer">
+            <i data-lucide="files" width="17" height="17"></i>
+          </button>
+          <button class="activity-btn" data-side="search" title="Find in Folder">
+            <i data-lucide="search" width="17" height="17"></i>
+          </button>
+          <button class="activity-btn" data-side="bookmarks" title="Bookmarks & Outline">
+            <i data-lucide="bookmark" width="17" height="17"></i>
+          </button>
+          <button class="activity-btn" data-side="snippets" title="Code & Text Snippets">
+            <i data-lucide="puzzle" width="17" height="17"></i>
+          </button>
+          <button class="activity-btn" data-side="clipboard" title="Clipboard History">
+            <i data-lucide="clipboard-list" width="17" height="17"></i>
+          </button>
+          <button class="activity-btn" data-side="macros" title="Saved Macros">
+            <i data-lucide="zap" width="17" height="17"></i>
+          </button>
+        </div>
+        <div class="activity-group">
+          <button class="activity-btn" id="btnQuickThemes" title="Switch Theme">
+            <i data-lucide="palette" width="17" height="17"></i>
+          </button>
+        </div>
+      </aside>
+
+      <!-- Left Sidebar -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+          <span id="sidebarTitle">Explorer</span>
+          <div id="sidebarActions" style="display:flex;gap:4px;"></div>
+        </div>
+        <div class="sidebar-content" id="sidebarContent"></div>
+      </aside>
+      <div class="resizer-v" id="resizerLeft"></div>
+
+      <!-- Center Editor Area -->
+      <main class="center-stage">
+        <!-- Tab Bar -->
+        <div class="tabbar-wrapper">
+          <div class="tabs-scroll" id="tabsBar"></div>
+          <button class="icon-btn" id="btnAddTab" title="New Tab (Ctrl+N)">
+            <i data-lucide="plus" width="15" height="15"></i>
+          </button>
+        </div>
+
+        <!-- External Change Alert Banner -->
+        <div class="alert-banner hidden" id="externalBanner">
+          <span id="externalBannerText">This file was modified externally on disk.</span>
+          <div style="display:flex;gap:6px;">
+            <button class="secondary-btn" id="btnReloadDisk">Reload from Disk</button>
+            <button class="secondary-btn" id="btnDismissExternal">Keep Mine</button>
+          </div>
+        </div>
+
+        <!-- Diff Bar -->
+        <div class="diff-toolbar hidden" id="diffToolbar">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <i data-lucide="git-compare" width="14" height="14"></i>
+            <span>Diff Compare:</span>
+            <select id="diffLeftSelect" class="panel-input" style="width:auto;padding:2px 8px;"></select>
+            <span>vs</span>
+            <select id="diffRightSelect" class="panel-input" style="width:auto;padding:2px 8px;"></select>
+          </div>
+          <button class="secondary-btn" id="btnCloseDiff" style="padding:3px 9px;">Exit Diff</button>
+        </div>
+
+        <!-- Editor Stage -->
+        <div class="editor-stage" id="editorStage">
+          <div class="editor-pane" id="monacoPrimary"></div>
+          <div class="split-divider hidden" id="splitDivider"></div>
+          <div class="editor-pane hidden" id="monacoSecondary"></div>
+          <div class="editor-pane hidden" id="monacoDiff"></div>
+        </div>
+
+        <!-- Bottom Terminal Panel -->
+        <div class="resizer-h hidden" id="resizerBottom"></div>
+        <section class="bottom-panel hidden" id="bottomPanel">
+          <div class="bottom-header">
+            <div style="display:flex;align-items:center;gap:8px;">
+              <i data-lucide="terminal" width="14" height="14"></i>
+              <span>Integrated Runner &amp; Terminal</span>
+              <span id="termCwdLabel" style="color:var(--text-muted);font-weight:400;"></span>
+            </div>
+            <div style="display:flex;gap:6px;">
+              <button class="strip-btn" id="btnClearTerm">Clear</button>
+              <button class="strip-btn" id="btnKillTerm">Stop</button>
+              <button class="icon-btn" id="btnCloseTerm" title="Close Terminal">
+                <i data-lucide="x" width="13" height="13"></i>
+              </button>
+            </div>
+          </div>
+          <div class="terminal-output" id="terminalOutput"></div>
+          <form class="terminal-input-row" id="terminalForm">
+            <span class="terminal-prompt">&gt;</span>
+            <input
+              type="text"
+              class="terminal-input"
+              id="terminalInput"
+              placeholder="Run PowerShell/shell command (e.g. node -v, dir, npm test)..."
+              autocomplete="off"
+            />
+          </form>
+        </section>
+      </main>
+
+      <!-- Right Utility Drawer -->
+      <div class="resizer-v hidden" id="resizerRight"></div>
+      <aside class="right-drawer hidden" id="rightDrawer">
+        <div class="drawer-tabs" id="drawerTabs">
+          <button class="drawer-tab active" data-drawer="markdown">Preview</button>
+          <button class="drawer-tab" data-drawer="json">JSON Tree</button>
+          <button class="drawer-tab" data-drawer="regex">Regex</button>
+          <button class="drawer-tab" data-drawer="crypto">Encode/Hash</button>
+          <button class="drawer-tab" data-drawer="stats">Stats</button>
+        </div>
+        <div class="drawer-body" id="drawerBody"></div>
+      </aside>
+    </div>
+
+    <!-- Status Bar -->
+    <footer class="statusbar">
+      <div class="status-group">
+        <button class="status-pill accent" id="statusMacro" style="display:none;">
+          <i data-lucide="circle-dot" width="12" height="12"></i> REC MACRO
+        </button>
+        <button class="status-pill" id="statusCursor">Ln 1, Col 1</button>
+        <button class="status-pill" id="statusSelection" style="display:none;">Sel 0</button>
+        <button class="status-pill" id="statusCounts">1 lines · 0 words · 0 chars</button>
+      </div>
+      <div class="status-group">
+        <button class="status-pill" id="statusReadOnly" title="Toggle Read-Only">Editable</button>
+        <button class="status-pill" id="statusIndent" title="Indentation">Spaces: 2</button>
+        <button class="status-pill" id="statusEol" title="Switch Line Ending (CRLF/LF)">LF</button>
+        <button class="status-pill" id="statusEncoding" title="Encoding">UTF-8</button>
+        <button class="status-pill" id="statusLanguage" title="Select Syntax Language">Plain Text</button>
+        <button class="status-pill" id="statusZoom" title="Reset Zoom">100%</button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Zen Exit Pill -->
+  <button class="zen-exit-btn" id="btnExitZen">
+    <i data-lucide="minimize-2" width="13" height="13"></i> Exit Zen Mode (F11)
+  </button>
+
+  <!-- Dropdown Menu Portal -->
+  <div class="menu-dropdown" id="menuDropdown"></div>
+
+  <!-- Context Menu Portal -->
+  <div class="context-menu" id="contextMenu"></div>
+
+  <!-- Command Palette / Quick Picker Modal -->
+  <div class="modal-backdrop" id="paletteBackdrop">
+    <div class="palette-box">
+      <div class="palette-input-wrap">
+        <i data-lucide="terminal-square" width="16" height="16"></i>
+        <input
+          type="text"
+          class="palette-input"
+          id="paletteInput"
+          placeholder="Type a command, language, or theme..."
+          autocomplete="off"
+        />
+        <span class="kbd">Esc</span>
+      </div>
+      <div class="palette-list" id="paletteList"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- Libraries -->
+  <script src="../../node_modules/lucide/dist/umd/lucide.min.js"></script>
+  <script src="../../node_modules/marked/marked.min.js"></script>
+  <script src="./services/transforms.js"></script>
+  <script src="./services/themes.js"></script>
+  <script src="../../node_modules/monaco-editor/min/vs/loader.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

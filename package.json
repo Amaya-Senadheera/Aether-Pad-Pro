@@ -1,0 +1,28 @@
+{
+  "name": "aetherpad-pro",
+  "version": "1.0.0",
+  "description": "AetherPad Pro - Ultra-premium Node.js & Electron Notepad++ class code and text editor with advanced power tools",
+  "main": "src/main/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node tests/smoke.test.js"
+  },
+  "keywords": [
+    "notepad",
+    "editor",
+    "electron",
+    "nodejs",
+    "code-editor"
+  ],
+  "author": "Amaya",
+  "license": "MIT",
+  "dependencies": {
+    "chokidar": "^4.0.3",
+    "lucide": "^0.475.0",
+    "marked": "^15.0.7",
+    "monaco-editor": "^0.52.2"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0"
+  }
+}
